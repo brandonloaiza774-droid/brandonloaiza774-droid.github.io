@@ -111,6 +111,13 @@
   .about p+p{margin-top:14px}
   .chart{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
   .note{border-left:3px solid var(--accent);padding:4px 0 4px 18px}
+  .tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:22px}
+  .tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+  .tbl th{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:right;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .tbl th:first-child,.tbl td:first-child{text-align:left}
+  .tbl td{text-align:right;padding:12px 18px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .tbl tr.me td{background:#fdf0ea;font-weight:500}
+  .tbl tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
   .next{border-top:1px solid var(--line);margin-top:72px;padding:36px 0 80px;display:flex;justify-content:space-between;gap:20px}
   .next a{text-decoration:none}
   .next a:hover h3{color:var(--accent)}
@@ -138,7 +145,7 @@
   <a class="name" href="#">Brandon Loaiza Rodriguez</a>
   <div class="links">
     <a class="btn hide-sm" href="https://www.linkedin.com/in/brandonloaiza" target="_blank" rel="noopener">LinkedIn ↗</a>
-    <a class="btn hide-sm" href="img/resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+    <a class="btn hide-sm" href="img/resume.pdf?v=3" target="_blank" rel="noopener">Resume ↗</a>
     <a class="btn dark" href="#contact">Contact</a>
   </div>
 </div></header>
@@ -168,7 +175,7 @@
     <a class="tile" href="#diffuser">
       <div class="cover"><img src="img/cover-car.jpg" alt="Formula SAE car render with rear diffuser"><span class="go">→</span></div>
       <div class="meta"><h3>FSAE rear diffuser &amp; undertray</h3><span class="label">CAD · CFD</span></div>
-      <p class="sub">Took downforce from 6 N to 92 N over 26 CFD iterations. I'm the sole designer.</p>
+      <p class="sub">Took downforce from 6 N to 92 N over 26 CFD iterations. On the full car it's the most efficient surface, at L/D 26. I'm the sole designer.</p>
     </a>
     <a class="tile" href="#lexus">
       <div class="cover"><img src="img/lexus.jpg" alt="Lexus IS on coilovers"><span class="go">→</span></div>
@@ -200,7 +207,7 @@
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
         <a class="mail" href="mailto:bloaizarodriguez@olin.edu">bloaizarodriguez@olin.edu</a>
-        <div style="display:flex;gap:10px"><a class="btn" href="https://www.linkedin.com/in/brandonloaiza" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="img/resume.pdf" target="_blank" rel="noopener">Resume ↗</a></div>
+        <div style="display:flex;gap:10px"><a class="btn" href="https://www.linkedin.com/in/brandonloaiza" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="img/resume.pdf?v=3" target="_blank" rel="noopener">Resume ↗</a></div>
       </div>
     </div>
   </section>
@@ -217,8 +224,8 @@
   <div class="p-hero"><img src="img/cover-car.jpg" alt="Formula SAE car render with rear diffuser"></div>
 
   <div class="kv">
-    <div><div class="v">92 N</div><div class="k">Downforce at 12 m/s</div></div>
-    <div><div class="v">26</div><div class="k">CFD iterations</div></div>
+    <div><div class="v">92 N</div><div class="k">Downforce at 12 m/s, diffuser alone</div></div>
+    <div><div class="v">L/D 26</div><div class="k">On the full car, the best of any surface</div></div>
     <div><div class="v">FoS &gt; 3.0</div><div class="k">10 steel mounting tabs, 200 N load</div></div>
     <div><div class="v">New</div><div class="k">Sub-team; I'm writing its aero docs</div></div>
   </div>
@@ -248,11 +255,11 @@
 
   <div class="prose">
     <h2>Progress</h2>
-    <p>I used pressure distributions and velocity fields to decide each change. My first design made 6 N. After 12 iterations it made 31 N. After 26 iterations the current design makes 92 N of downforce, more than double the 40 N target.</p>
+    <p>I used pressure distributions and velocity fields to decide each change. My first design made 6 N. After 12 iterations it made 31 N. After 26 iterations the current design makes 92 N of downforce, more than double the 40 N target. These runs model the diffuser and undertray on their own; the full-car numbers are below.</p>
   </div>
 
   <figure class="chart">
-    <div class="label" style="margin-bottom:16px">Downforce at 12 m/s (CFD)</div>
+    <div class="label" style="margin-bottom:16px">Downforce at 12 m/s (CFD, diffuser alone)</div>
     <svg viewBox="0 0 660 170" role="img" aria-label="6 N first design, 31 N at iteration 12, 92 N at iteration 26, target 40 N">
       <g font-family="JetBrains Mono, monospace" font-size="12" fill="#6b6b6b">
         <text x="0" y="31">First design</text><text x="0" y="81">Iteration 12</text><text x="0" y="131">Iteration 26</text>
@@ -267,6 +274,24 @@
       <text x="351" y="166" font-family="JetBrains Mono, monospace" font-size="11" fill="#141414" text-anchor="middle">target 40 N</text>
     </svg>
   </figure>
+
+  <div class="prose">
+    <h2>On the full car</h2>
+    <p>The team's full-car CFD breaks downforce down by part. With the wings, nose and side tunnels around it, my diffuser makes 36 N instead of 92 N, but it does that for only 1.4 N of drag. That's a lift-to-drag ratio of 26, about four times the front wing's and the highest of any surface on the car.</p>
+  </div>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>Part</th><th>Downforce</th><th>Drag</th><th>L/D</th><th>Share of DF</th></tr></thead>
+      <tbody>
+        <tr><td>Rear wing and mount</td><td>139.3 N</td><td>46.9 N</td><td>2.97</td><td>49%</td></tr>
+        <tr><td>Front wing and endplates</td><td>108.2 N</td><td>16.3 N</td><td>6.64</td><td>38%</td></tr>
+        <tr class="me"><td>Diffuser (mine)</td><td>36.0 N</td><td>1.4 N</td><td>26.12</td><td>13%</td></tr>
+        <tr><td>Side tunnel</td><td>29.9 N</td><td>11.8 N</td><td>2.55</td><td>10%</td></tr>
+        <tr><td>Nosecone</td><td>4.7 N</td><td>12.8 N</td><td>0.37</td><td>2%</td></tr>
+        <tr><td>Bullwing</td><td>−3.6 N</td><td>−0.9 N</td><td>–</td><td>−1%</td></tr>
+      </tbody>
+    </table>
+  </div>
 
   <div class="prose"><h2>What the flow is doing</h2><p>These are streamlines colored by velocity. Green and yellow are faster, blue is slower.</p></div>
   <figure>

@@ -118,6 +118,10 @@
   .tbl td{text-align:right;padding:12px 18px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
   .tbl tr.me td{background:#fdf0ea;font-weight:500}
   .tbl tr.me td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0 40px}
+  .pair figure{margin:0}
+  .pair .frame img,.wide-frame img,.wide-frame video{width:100%;display:block}
+  .credit{font-size:13px;color:var(--muted);margin-top:-24px}
   .next{border-top:1px solid var(--line);margin-top:72px;padding:36px 0 80px;display:flex;justify-content:space-between;gap:20px}
   .next a{text-decoration:none}
   .next a:hover h3{color:var(--accent)}
@@ -131,7 +135,7 @@
     .exp{grid-template-columns:1fr;gap:0}
     .exp .what{padding-bottom:16px}
     .kv{grid-template-columns:1fr 1fr}
-    .two,.three,.cfd-row,.about{grid-template-columns:1fr}
+    .two,.three,.cfd-row,.about,.pair{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .method dl div{grid-template-columns:1fr;gap:2px}
     .three .frame{height:380px}
@@ -293,7 +297,29 @@
     </table>
   </div>
 
-  <div class="prose"><h2>What the flow is doing</h2><p>These are streamlines colored by velocity. Green and yellow are faster, blue is slower.</p></div>
+  <figure>
+    <div class="frame white wide-frame"><video src="img/underside-streamlines.mp4" poster="img/fullcar-underside.jpg" controls muted playsinline preload="none"></video></div>
+    <figcaption>Underside streamlines from the full-car simulation. Press play to watch the flow under the car.</figcaption>
+  </figure>
+
+  <figure>
+    <div class="frame white wide-frame"><img src="img/fullcar-underside.jpg" alt="Full-car CFD: streamlines under the whole car, colored by velocity"></div>
+    <figcaption>The whole underbody from below. Air speeds up under the car's floor and leaves through the diffuser at the rear.</figcaption>
+  </figure>
+
+  <div class="pair">
+    <figure>
+      <div class="frame white"><img src="img/fullcar-diffuser-flow.jpg" alt="Full-car CFD: velocity streamlines through the diffuser"></div>
+      <figcaption>Through the diffuser: fast flow (red) under the car slows (yellow) as the diffuser expands, then breaks into the wake behind the car (blue).</figcaption>
+    </figure>
+    <figure>
+      <div class="frame white"><img src="img/fullcar-diffuser-cp.jpg" alt="Full-car CFD: pressure coefficient on the diffuser underside"></div>
+      <figcaption>Pressure coefficient on the underside, with streamlines. The flow stays smooth through the diffuser before it reaches the wake.</figcaption>
+    </figure>
+  </div>
+  <p class="credit">Full-car simulation and renders by the Olin Electric Motorsports aero team.</p>
+
+  <div class="prose"><h2>What the flow is doing (diffuser alone)</h2><p>These are from my diffuser-only SimScale runs, with streamlines colored by velocity. Green and yellow are faster, blue is slower.</p></div>
   <figure>
     <div class="frame white"><img src="img/cfd-side.jpg?v=26" alt="Side view streamlines through the diffuser" style="width:100%"></div>
     <figcaption>Side view: the flow speeds up through the throat under the undertray, then slows and recirculates behind the diffuser exit.</figcaption>
